@@ -5,15 +5,20 @@ import { Profile } from './pages/Profile';
 import { Contact } from './pages/Contact';
 import { Navbar } from './pages/Navbar';
 import { useState , createContext} from 'react';
+import {Query, QueryClient, QueryClientProvider} from "@tanstack/react-query";
 
-export const AppContext = createContext();
 
 function App() {
-  const [userName, setUserName] = useState("PedroTech");
+
+  const client = new QueryClient({defaultOptions:{
+    queries: {
+      refetchOnWindowFocus: true,
+    },
+  }});
 
   return (
     <div className="App">
-      <AppContext.Provider value={{userName, setUserName}}>
+      <QueryClientProvider client={client}>
         <Router>
           <Navbar />
           <Routes>
@@ -23,7 +28,7 @@ function App() {
             <Route path="*" element={<h1>404 - Not Found</h1>}/>
           </Routes>
         </Router>
-      </AppContext.Provider>
+      </QueryClientProvider>
     </div>
   );
 }

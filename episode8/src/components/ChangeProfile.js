@@ -1,11 +1,9 @@
-import { useState } from "react";
+/*import { useState } from "react";
 import { useContext } from "react";
 import { AppContext } from "../App";
 
 
 export const ChangeProfile = (props) => {
-    const {setUserName} = useContext(AppContext);
-    const [newUsername, setNewUsername] = useState("");
     
     return (
         <div>
@@ -14,4 +12,4 @@ export const ChangeProfile = (props) => {
             <button onClick={() => setUserName(newUsername)}> Change Username</button>
         </div>
     );
-};
+};*/
